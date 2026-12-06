@@ -23,7 +23,8 @@ declare(strict_types=1);
 // Rueckmeldemoeglichkeit ankommen. Wenn keine Adresse dabei ist, faellt
 // unten der Reply-To weg; ein leerer waere ein ungueltiger Kopfeintrag.
 const FELDER_PFLICHT = ['Vorname', 'Nachname'];
-const FELDER_ALLE    = ['Vorname', 'Nachname', 'E-Mail', 'Telefon', 'Anliegen', 'Nachricht'];
+// Herkunft: verstecktes Feld (Google-Anzeige, verweisende Website), seit 06.12.2026.
+const FELDER_ALLE    = ['Vorname', 'Nachname', 'E-Mail', 'Telefon', 'Anliegen', 'Nachricht', 'Herkunft'];
 const MAX_LAENGE     = 5000;
 
 // Anhaenge: Ein Foto der Verteilung sagt mehr als drei Absaetze Text.
