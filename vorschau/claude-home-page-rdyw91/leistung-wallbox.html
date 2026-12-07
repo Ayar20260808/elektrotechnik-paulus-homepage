@@ -476,7 +476,7 @@
 <div class="stats-band">
   <div class="wrap stats-grid">
     <div class="stat-item"><b>11 kW</b><p>Der übliche Fall im Einfamilienhaus — anmeldepflichtig, nicht genehmigungspflichtig.</p></div>
-    <div class="stat-item"><b>22 kW</b><p>Braucht die Zustimmung des Netzbetreibers. Wir übernehmen den Antrag.</p></div>
+    <div class="stat-item"><b>§ 14a</b><p>Der Netzbetreiber darf bei Engpässen drosseln, dafür sinken die Netzentgelte. Wir melden es mit an.</p></div>
     <div class="stat-item"><b>1 Tag</b><p>Übliche Montagedauer, wenn der Zählerschrank passt und die Leitung kurz ist.</p></div>
   </div>
 </div>
@@ -512,7 +512,6 @@
         <span class="eyebrow">Förderung</span>
         <h3>Programme ändern sich laufend</h3>
         <p>Bundes- und Landesprogramme werden regelmäßig geöffnet und wieder ausgesetzt, teils gekoppelt an PV und Speicher. Was gilt, sagen wir im Termin; den Antrag stellen wir vor der Montage — nachträglich geht es meist nicht.</p>
-        <p class="hint">Hinweis: Angaben zu Fördersummen bewusst ohne Zahlen, bis der Stand geprüft ist.</p>
       </div>
     </div>
   </div>
@@ -529,6 +528,10 @@
       <details>
         <summary>Muss die Wallbox angemeldet werden?</summary>
         <p>Ja. Jede Ladeeinrichtung ist beim Netzbetreiber anzumelden, ab 12 kW ist zusätzlich seine Zustimmung nötig. Beides übernehmen wir.</p>
+      </details>
+      <details>
+        <summary>Was bedeutet § 14a für meine Wallbox?</summary>
+        <p>Neue Wallboxen über 4,2 kW gelten als steuerbare Verbrauchseinrichtung. Der Netzbetreiber darf die Ladeleistung bei drohender Überlastung des Netzes vorübergehend drosseln, aber nie unter 4,2 kW — laden können Sie also immer. Dafür zahlen Sie geringere Netzentgelte. Anmeldung und Anschluss im Zählerschrank übernehmen wir.</p>
       </details>
       <details>
         <summary>Kann ich mit meiner PV-Anlage laden?</summary>
@@ -1035,6 +1038,66 @@
       karten: '#angebot .checklist li, #angebot .info-box',
       kopf: '#angebot .section-head h2',
       raster: '.included-grid'
+    });
+  })();
+</script>
+
+<script>
+  /* Herkunft einer Anfrage (06.12.2026). Kam der Besucher ueber eine
+     Google-Anzeige (utm_..., gclid in der Adresse) oder ueber eine andere
+     Website, wird das an die Links innerhalb der Homepage weitergereicht
+     und auf der Startseite in das versteckte Formularfeld "Herkunft"
+     geschrieben. Nichts wird im Browser gespeichert (keine Cookies, kein
+     lokaler Speicher), nichts geht an Dritte. Uebermittelt wird es nur,
+     wenn der Besucher das Formular selbst absendet. */
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var mit = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'herkunft'].forEach(function (n) {
+      var w = p.get(n);
+      if (w) mit[n] = w.slice(0, 200);
+    });
+    // Erste Seite ohne Parameter: nur die Domain der verweisenden Seite.
+    if (!Object.keys(mit).length && document.referrer) {
+      try {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (h && h !== window.location.hostname.replace(/^www\./, '')) mit.herkunft = h;
+      } catch (e) {}
+    }
+
+    var feld = document.getElementById('herkunft');
+    if (feld) {
+      var t = [];
+      if (mit.gclid || mit.gbraid || mit.wbraid || mit.utm_source === 'google') {
+        t.push('Google-Anzeige');
+        if (mit.utm_term) t.push('Keyword: ' + mit.utm_term);
+        if (mit.utm_campaign) t.push('Kampagne: ' + mit.utm_campaign);
+        if (mit.gclid) t.push('Klick-ID: ' + mit.gclid);
+      } else if (mit.utm_source) {
+        t.push('Quelle: ' + mit.utm_source);
+        if (mit.utm_medium) t.push('Medium: ' + mit.utm_medium);
+        if (mit.utm_campaign) t.push('Kampagne: ' + mit.utm_campaign);
+        if (mit.utm_term) t.push('Keyword: ' + mit.utm_term);
+      } else if (mit.herkunft) {
+        if (/(^|\.)google\./.test(mit.herkunft)) t.push('Google-Suche oder Google-Maps (unbezahlt)');
+        else if (/(^|\.)bing\./.test(mit.herkunft)) t.push('Bing-Suche (unbezahlt)');
+        else t.push('Verweis von ' + mit.herkunft);
+      } else {
+        t.push('Direkt aufgerufen oder unbekannt');
+      }
+      feld.value = t.join(' | ');
+    }
+
+    if (!Object.keys(mit).length) return;
+    var q = new URLSearchParams(mit).toString();
+    var hier = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      var m = /^([a-z0-9\-]+\.html)(#.*)?$/i.exec(href);
+      if (!m) return;
+      // Sprung auf derselben Seite: nur der Anker, damit sie nicht neu laedt.
+      if (m[1] === hier) { if (m[2]) a.setAttribute('href', m[2]); return; }
+      a.setAttribute('href', m[1] + '?' + q + (m[2] || ''));
     });
   })();
 </script>
