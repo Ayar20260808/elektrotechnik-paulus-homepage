@@ -347,6 +347,7 @@ Damit sie nicht in jeder Sitzung neu erfragt werden.
 | frueher | `hero-5.jpg` (Foto des Inhabers) ist aus der Hero-Folge genommen | Auf Wunsch |
 
 ---
+| 07.12.2026 | **Live bei Hostinger: Stand `94617fd`** (Herkunft-Feld im Kontaktformular, Wallbox-Seite § 14a statt 22 kW). 15 Dateien aus `homepage/pakete/2026-12-06/homepage-aenderung-2026-12-06.zip` per Dateimanager in `public_html` hochgeladen, „Replace all“. | Freigabe Irfan 06.12.2026. Gemessen live 07.12.2026 21:45: 14 HTML-Seiten SHA-256-gleich mit dem Repo, `kontakt.php` 22.925 Bytes (22,39 KiB) und GET -> Weiterleitung (PHP laeuft), `#herkunft` vorhanden, mit `?utm_source=google&utm_term=test` Wert „Google-Anzeige \| Keyword: test“ (Formular nicht abgesendet), leistung-wallbox.html: „§ 14a“ 2x, „22 kW“ 0x. |
 
 ## 5. Was offen ist
 
