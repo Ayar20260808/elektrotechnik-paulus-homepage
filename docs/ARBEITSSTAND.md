@@ -349,6 +349,7 @@ Damit sie nicht in jeder Sitzung neu erfragt werden.
 
 ---
 | 07.12.2026 | **Live bei Hostinger: Stand `94617fd`** (Herkunft-Feld im Kontaktformular, Wallbox-Seite § 14a statt 22 kW). 15 Dateien aus `homepage/pakete/2026-12-06/homepage-aenderung-2026-12-06.zip` per Dateimanager in `public_html` hochgeladen, „Replace all“. | Freigabe Irfan 06.12.2026. Gemessen live 07.12.2026 21:45: 14 HTML-Seiten SHA-256-gleich mit dem Repo, `kontakt.php` 22.925 Bytes (22,39 KiB) und GET -> Weiterleitung (PHP laeuft), `#herkunft` vorhanden, mit `?utm_source=google&utm_term=test` Wert „Google-Anzeige \| Keyword: test“ (Formular nicht abgesendet), leistung-wallbox.html: „§ 14a“ 2x, „22 kW“ 0x. |
+| 12.12.2026 | **Live bei Hostinger: Stand `e37c03e`** (Foto 4 Monteur am Handy auf 80 %). Nur `index.html` per Dateimanager (hPanel → Dateimanager → public_html, Upload, „Replace all files in destination folder“) ersetzt, danach Dashboard → Cache leeren. Hochgeladen aus `git show HEAD:index.html` (LF), nicht aus der Arbeitskopie (CRLF, 222.224 Bytes). | Freigabe Irfan 12.12.2026. Vorher gemessen: live `index.html` SHA-256-gleich mit `94617fd`, seitdem nur `index.html` geaendert. Danach gemessen: Dateimanager 213,42 KiB; `elektrotechnik-paulus.de/`, `/index.html` und `www.` liefern je 218.544 Bytes, SHA-256-gleich mit dem Repo, neue Regel enthalten. Das CDN liefert `hero-monteur.jpg` verkleinert aus (1600x1270 statt 1792x1422, gleiches Seitenverhaeltnis), der 80-%-Ausschnitt bleibt dadurch gleich. |
 
 ## 5. Was offen ist
 
