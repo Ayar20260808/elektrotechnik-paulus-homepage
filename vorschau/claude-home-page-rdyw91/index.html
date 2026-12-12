@@ -1337,6 +1337,15 @@
     .hero{height:auto;min-height:min(76vh, 560px);}
   }
   .hero.hero-auto{height:auto;min-height:min(76vh, 560px);}
+  /* 12.12.2026: Foto 4 (Monteur) am Handy. Links ausgerichtet sah man bei
+     375 px nur Schrank und Schraubendreher, der Kollege lag rechts ausserhalb.
+     Mit 80 % stehen Kopf, Gesicht, Hand und Schraubendreher im Bild (geprueft
+     bei 360, 375 und 430 px; bei 85 % schnitt der Zoom den Hinterkopf an).
+     Erst ab 700 px, wenn das Foto ganz passt, gilt wieder links.
+     !important, weil die Ausrichtung inline am Bild steht. */
+  @media(max-width:700px){
+    .hero-plan-img[data-bild="hero-monteur.jpg"]{background-position:80% center !important;}
+  }
 
   @media(max-height:820px){
     .service-img{height:clamp(115px,calc(var(--sh) * 18.7),480px);}
