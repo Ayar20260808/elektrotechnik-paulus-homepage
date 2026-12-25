@@ -1542,7 +1542,7 @@
     <div class="service-card" data-reveal>
       <div class="service-img">
         <img src="leistung-eauto.jpg" alt="Elektroauto lädt an einer Wandladestation" loading="lazy">
-        <img class="wechsel" src="leistung-wallbox-laden.jpg" alt="Neue Ladesäule mit Wallbox, grüne Betriebsanzeige beim Laden" loading="lazy">
+        <img class="wechsel" src="leistung-wallbox-laden-hell.jpg" alt="Neue Ladesäule mit Wallbox, grüne Betriebsanzeige beim Laden" loading="lazy">
         <img class="wechsel" src="leistung-wallbox-ladebuchse.jpg" alt="Montierte Wallbox mit Typ-2-Ladebuchse und blau leuchtendem Statusring" loading="lazy">
         <div class="service-shade"></div>
       </div>
@@ -3475,7 +3475,9 @@ Ich kann die Firma nur sehr empfehlen.</p>
     if (!karten.length) return;
 
     var stand = karten.map(function () { return 0; });
-    var zuletzt = karten.map(function (k, i) { return i; });
+    // Die erste Karte (Wallbox) wechselt in der ersten Runde zuletzt, damit
+    // ihr Startfoto so lange steht wie die anderen und nicht nach 1,5 s weg ist.
+    var zuletzt = karten.map(function (k, i) { return (i + karten.length - 1) % karten.length; });
     var runde = karten.length;
     var sichtbar = false;
 
