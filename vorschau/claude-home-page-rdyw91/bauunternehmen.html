@@ -1100,31 +1100,22 @@
   })();
 </script>
 
-<!-- Betriebsferien Jahreswechsel 2026/27: fester Kasten unten links auf allen Seiten.
-     Verschwindet ab 04.01.2027 von selbst (Skript direkt darunter). -->
+<!-- Betriebsferien Jahreswechsel 2026/27: deutlicher Kasten im Startbild direkt unter der Hauptueberschrift
+     (Skript setzt ihn hinter die erste h1 der Seite). Verschwindet ab 04.01.2027 von selbst. -->
 <style>
-  .ferien-box{position:fixed;left:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,28px);z-index:199;max-width:400px;padding:12px 16px;background:rgba(20,27,34,.94);color:#fff;border-left:4px solid var(--yellow);font-family:var(--font-heading);font-weight:600;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.3);}
-  .ferien-box b{color:var(--yellow);}
-  /* Am Handy als Leiste ganz unten; Angebot-Knopf und Seitenende ruecken um ihre Hoehe hoch. */
-  @media(max-width:700px){
-    .ferien-box{left:0;right:0;bottom:0;max-width:none;border-left:0;border-top:3px solid var(--yellow);font-size:13px;padding:8px 14px;box-shadow:none;}
-    .float-cta{margin-bottom:var(--ferien-h,0px);}
-    body{padding-bottom:var(--ferien-h,0px);}
-  }
+  .ferien-box{display:block;max-width:34em;margin:clamp(14px,2.2vw,24px) 0;padding:14px 20px;background:rgba(20,27,34,.92);color:#fff;border:2px solid var(--yellow);border-left-width:8px;font-family:var(--font-heading);font-weight:600;font-size:clamp(16px,1.6vw,21px);line-height:1.45;text-shadow:none;box-shadow:0 8px 28px rgba(0,0,0,.35);}
+  .ferien-box b{color:var(--yellow);font-size:1.1em;letter-spacing:.02em;}
+  @media(max-width:700px){ .ferien-box{font-size:15px;padding:11px 14px;border-left-width:6px;} }
 </style>
-<div class="ferien-box" role="status"><b>Betriebsferien</b> vom 24. Dezember 2026 bis 3. Januar 2027. Ab Montag, 4. Januar 2027, sind wir wieder für Sie erreichbar.</div>
+<div class="ferien-box" role="status"><b>Betriebsferien</b> vom 24. Dezember 2026 bis 3. Januar 2027.<br>Ab Montag, 4. Januar 2027, sind wir wieder für Sie erreichbar.</div>
 <script>
-  if (new Date() >= new Date(2027, 0, 4)) {
-    var ferienBox = document.querySelector(".ferien-box");
-    if (ferienBox) ferienBox.remove();
-  } else {
-    var ferienHoehe = function () {
-      var b = document.querySelector(".ferien-box");
-      document.documentElement.style.setProperty("--ferien-h", b ? b.offsetHeight + "px" : "0px");
-    };
-    ferienHoehe();
-    window.addEventListener("resize", ferienHoehe);
-  }
+  (function () {
+    var box = document.querySelector(".ferien-box");
+    if (!box) return;
+    if (new Date() >= new Date(2027, 0, 4)) { box.remove(); return; }
+    var h1 = document.querySelector("h1");
+    if (h1) h1.insertAdjacentElement("afterend", box);
+  })();
 </script>
 </body>
 </html>
